@@ -15,11 +15,13 @@ jobs:
     env:
       CI: false
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
+          # Node 14 has no darwin-arm64 build; macos-latest is arm64, so run x64 via Rosetta
+          architecture: x64
       - run: npm install
 
       # Check format
@@ -32,7 +34,7 @@ jobs:
       - run: npm run test
 
       # Upload artifacts for deploy job
-      - uses: actions/upload-artifact@master
+      - uses: actions/upload-artifact@v4
         with:
           name: build
           path: ./build
@@ -47,12 +49,14 @@ jobs:
     # Refer https://stackoverflow.com/a/58142412/6587634
     if: github.ref == 'refs/heads/master'
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - uses: actions/download-artifact@master
+          # Node 14 has no darwin-arm64 build; macos-latest is arm64, so run x64 via Rosetta
+          architecture: x64
+      - uses: actions/download-artifact@v4
         with:
           name: build
           path: ./build

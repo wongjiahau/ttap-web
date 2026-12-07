@@ -18,27 +18,23 @@ export default function ParseStudentHtmlToRawSlot_v2(html: string): RawSlot[] {
   let currentCreditHour: string = "";
   for (let i = 1; i < tableRows.length; i++) {
     const currentRow = tableRows[i] as HTMLTableRowElement;
-    const cells = currentRow.getElementsByTagName("td");
-    if (cells.length === 1 || cells.length === 4) {
-      try {
-        currentSubjectCode = cells[0].innerHTML.split(" - ")[0];
-        currentSubjectName = cells[0].innerHTML
-          .split(" - ")[1]
-          .split("[")[0]
-          .replace("&amp;", "&")
-          .trim();
-        currentCreditHour = cells[0].innerHTML
-          .split(" - ")[1]
-          .split("[")[1]
-          .split("]")[0];
-
-        continue;
-      } catch (error) {
-        console.log("Error: " + error);
-        console.log(
-          "Cannot parse " + cells[0].innerHTML + " as subject name/code"
-        );
+    // Use `cells` instead of `getElementsByTagName("td")`, because a subject
+    // header row may contain a nested "Additional Information" table, whose
+    // <td>s must not be counted as cells of this row.
+    const cells = currentRow.cells;
+    if (cells.length === 1) {
+      // Either a subject header, e.g. "UAPP2013 - PSYCHOLOGICAL TESTING [3.00]",
+      // or a "No record found!!!" row, which has no slots and is skipped.
+      const html = cells[0].innerHTML;
+      const header = html.match(/^\s*(\S+) - ([^[]*)\[([^\]]*)\]/);
+      if (header) {
+        currentSubjectCode = header[1];
+        currentSubjectName = header[2].replace(/&amp;/g, "&").trim();
+        currentCreditHour = header[3];
+      } else {
+        console.log("Skipping row: " + html);
       }
+      continue;
     }
     const newSlot = new RawSlot();
     newSlot.SubjectCode = currentSubjectCode;

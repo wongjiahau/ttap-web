@@ -109,6 +109,7 @@ You might face one of the following issues when opening TTAP in Mac OS.
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/176dfe46-573e-47c9-851d-18042e2f99c4" />
 
 **Solution**:
+
 1. Open the Terminal app by pressing `cmd+space`, then type in "terminal":
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/09d7880b-b623-44b9-898a-79510033958b" />
@@ -121,12 +122,9 @@ You might face one of the following issues when opening TTAP in Mac OS.
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/905433ae-8a8c-4337-ba26-aa0f680741f4" />
 
-
 4. Open TTAP app again, and it should work.
 
-
 ### (2) "TTAP" cannot be opened because the developer cannot be not verified
-
 
 ![image](https://user-images.githubusercontent.com/23183656/204980269-fd85f693-07fd-4b58-bfb8-643f51199f1c.png)
 
