@@ -41,21 +41,18 @@ jobs:
 
   deploy:
     runs-on: macos-latest
-    strategy:
-      matrix:
-        node-version: [14.x]
     needs: build
     # Only allow deployment on master branch
     # Refer https://stackoverflow.com/a/58142412/6587634
     if: github.ref == 'refs/heads/master'
     steps:
       - uses: actions/checkout@v4
-      - name: Use Node.js ${{ matrix.node-version }}
+      # Only uploads the prebuilt ./build, so it doesn't need the build's Node 14;
+      # the latest surge CLI needs Node >= 16 (uses global btoa)
+      - name: Use Node.js 20.x
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          # Node 14 has no darwin-arm64 build; macos-latest is arm64, so run x64 via Rosetta
-          architecture: x64
+          node-version: 20.x
       - uses: actions/download-artifact@v4
         with:
           name: build
